@@ -36,9 +36,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
                 files.append(url)
             }
         }
-        // Files dropped on the Dock icon or opened with "Open With": add them and let the user choose.
+        // Dropped on the Dock icon or "Open With": same rule as dropping on the window.
         if !files.isEmpty {
-            model.add(files)
+            model.intake(files)
             showMainWindow()
         }
     }
@@ -90,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     func openFiles() {
         let urls = FileDrop.chooseFiles()
         guard !urls.isEmpty else { return }
-        model.add(urls)
+        model.intake(urls)
         showMainWindow()
     }
 

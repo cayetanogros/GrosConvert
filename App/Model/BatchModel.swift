@@ -78,13 +78,30 @@ final class BatchModel: ObservableObject {
 
     // MARK: - Processing
 
-    /// The window's Process button: every waiting file with the current settings.
+    /// Files dropped or chosen by the user. Loose files are processed right away with the
+    /// current settings; folders are expanded into a preview that waits for Process.
+    /// Returns true when something was left waiting for Process.
+    @discardableResult
+    func intake(_ urls: [URL]) -> Bool {
+        var files: [URL] = []
+        var folders: [URL] = []
+        for url in urls {
+            let isFolder = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+                && (try? url.resourceValues(forKeys: [.isPackageKey]).isPackage) != true
+            if isFolder { folders.append(url) } else { files.append(url) }
+        }
+        if !files.isEmpty { processNow(files) }
+        guard !folders.isEmpty else { return false }
+        return !add(folders).filter(\.isPending).isEmpty
+    }
+
+    /// The Process button: every previewed file, with the current settings.
     func processPending() {
         run(pendingItems.filter { $0.pinnedSettings == nil }, settings: settings.conversion)
     }
 
-    /// Menu bar drop or Finder Quick Action: process right away with the saved settings,
-    /// optionally forcing an output format.
+    /// Process right away with the saved settings, optionally forcing an output format
+    /// (Finder Quick Actions force one).
     func processNow(_ urls: [URL], target: OutputTarget? = nil) {
         var snapshot = settings.conversion
         if let target { snapshot.target = target }

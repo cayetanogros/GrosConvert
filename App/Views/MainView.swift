@@ -28,14 +28,14 @@ struct MainView: View {
             }
         }
         .onDrop(of: [.fileURL], isTargeted: $isTargeted) { providers in
-            FileDrop.urls(from: providers) { model.add($0) }
+            FileDrop.urls(from: providers) { model.intake($0) }
             return true
         }
         .frame(minWidth: 620, minHeight: 420)
     }
 
     private func addFromPanel() {
-        model.add(FileDrop.chooseFiles())
+        model.intake(FileDrop.chooseFiles())
     }
 }
 
@@ -53,7 +53,7 @@ private struct DropZone: View {
             VStack(spacing: 4) {
                 Text("Suelta tus imágenes aquí")
                     .font(.title3.weight(.semibold))
-                Text("JPG, PNG, WebP, HEIC, AVIF o PDF. El resultado se guarda junto al original.")
+                Text("Los archivos se procesan al soltarlos con el formato y la calidad de abajo. Las carpetas se muestran antes para que confirmes.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -110,7 +110,7 @@ private struct ControlsBar: View {
             }
             HStack {
                 Button {
-                    model.add(FileDrop.chooseFiles())
+                    model.intake(FileDrop.chooseFiles())
                 } label: {
                     Label("Añadir", systemImage: "plus")
                 }
@@ -129,7 +129,8 @@ private struct ControlsBar: View {
                 Button {
                     model.processPending()
                 } label: {
-                    Text("Procesar")
+                    Text(model.pendingItems.isEmpty ? String(localized: "Procesar")
+                                                    : String(localized: "Procesar \(model.pendingItems.count) archivos"))
                         .frame(minWidth: 80)
                 }
                 .buttonStyle(.borderedProminent)

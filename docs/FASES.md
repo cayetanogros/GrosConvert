@@ -46,7 +46,11 @@ Son 27 tests (50 casos) y todos pasan. Cubren:
 ## Fase 2. Ventana principal
 
 **Qué incluye.**
-- Zona de arrastrar y soltar que admite archivos y carpetas.
+- Arrastrar y soltar:
+  - **Archivos sueltos**: se procesan al momento con el formato y la calidad elegidos.
+  - **Carpetas**: se muestran como vista previa (archivos, peso y estimación) y esperan al botón "Procesar N archivos".
+  - Si se sueltan las dos cosas a la vez, los archivos empiezan ya y la carpeta espera.
+  - La misma regla vale para "Elegir archivos…", "Añadir", Cmd+O y el icono del Dock.
 - Lista con miniatura, nombre, peso original, peso final (estimado antes de procesar y real después) y estado.
 - Selector de formato, slider de calidad con una pista para PNG/PDF, total estimado con su %, y botón Procesar (también con la tecla Intro).
 - En las filas cuyo resultado pesa más que el original: botones "Conservar original" y "Guardar igualmente".
@@ -59,17 +63,17 @@ Son 27 tests (50 casos) y todos pasan. Cubren:
 
 **Cómo probarla tú.**
 1. `./scripts/build-dev.sh --run` (o el botón Run de Xcode).
-2. Arrastra varias fotos y un PNG con transparencia. Mueve el slider y comprueba que el total estimado cambia sin bloquear la ventana.
-3. Elige WebP y pulsa Procesar. Deben aparecer `foto-min.webp` junto a cada original, una notificación con el ahorro y, al pulsar "Mostrar en Finder", Finder con los archivos seleccionados.
-4. Vuelve a procesar lo mismo: ahora deben crearse `foto-min-2.webp` (nunca se sobrescribe).
-5. Elige JPG con el PNG transparente: la fila debe mostrar un aviso amarillo (transparencia rellenada con blanco).
-6. Elige PNG con calidad 100 sobre un JPG: debe salir "Pesa más que el original" con los dos botones.
-7. Elige PDF con 3 imágenes: debe salir un único PDF de 3 páginas, en el orden de la lista.
+2. Elige WebP y arrastra varias fotos. Deben procesarse solas, sin pulsar nada. Comprueba que aparecen `foto-min.webp` junto a cada original, una notificación con el ahorro y, al pulsar "Mostrar en Finder", Finder con los archivos seleccionados.
+3. Arrastra una carpeta. Debe quedar como vista previa con el peso estimado y el botón "Procesar N archivos". Mueve el slider: la estimación cambia sin bloquear la ventana. Pulsa el botón para procesarla.
+4. Vuelve a soltar las mismas fotos: ahora deben crearse `foto-min-2.webp` (nunca se sobrescribe).
+5. Elige JPG y suelta un PNG transparente: la fila debe mostrar un aviso amarillo (transparencia rellenada con blanco).
+6. Elige PNG con calidad 100 y suelta un JPG: debe salir "Pesa más que el original" con los dos botones.
+7. Elige PDF y suelta 3 imágenes a la vez: debe salir un único PDF de 3 páginas, en el orden en que se soltaron.
 
 ## Fase 3. Barra de menús y Ajustes
 
 **Qué incluye.**
-- Icono en la barra de menús. Al soltar archivos encima se procesan con los últimos ajustes y el icono gira mientras trabaja.
+- Icono en la barra de menús. Al soltar archivos encima se procesan con los últimos ajustes y el icono gira mientras trabaja. Si sueltas una carpeta, se abre la ventana con su vista previa.
 - Al pulsar el icono se abre un panel con el formato, el slider, Abrir ventana principal, Ajustes y Salir.
 - Ajustes:
   - sufijo;

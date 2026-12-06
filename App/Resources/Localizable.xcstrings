@@ -97,8 +97,8 @@
     "Guardado sin pérdida: con menos colores perdía demasiada calidad": {},
     "Guardar igualmente": {},
     "Igual": {},
-    "JPG, PNG, WebP, HEIC, AVIF o PDF. El resultado se guarda junto al original.": {},
     "La transparencia se rellenó con blanco": {},
+    "Los archivos se procesan al soltarlos con el formato y la calidad de abajo. Las carpetas se muestran antes para que confirmes.": {},
     "Mantener formato": {},
     "Mostrar en Finder": {},
     "Mostrar original en Finder": {},
@@ -110,6 +110,28 @@
     "Pesa más que el original": {},
     "Procesando": {},
     "Procesar": {},
+    "Procesar %lld archivos": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Procesar %lld archivo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Procesar %lld archivos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Quitar de la lista": {},
     "Restablecer valores recomendados": {},
     "Salir de GrosConvert": {},

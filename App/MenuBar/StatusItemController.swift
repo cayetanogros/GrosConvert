@@ -29,7 +29,9 @@ final class StatusItemController: NSObject {
 
         let dropView = StatusDropView(frame: button.bounds)
         dropView.autoresizingMask = [.width, .height]
-        dropView.onDrop = { urls in model.processNow(urls) }
+        dropView.onDrop = { urls in
+            if model.intake(urls) { openWindow() } // folders wait in the window for Process
+        }
         dropView.onClick = { [weak self] in self?.togglePopover() }
         dropView.onHighlight = { [weak button] on in button?.highlight(on) }
         button.addSubview(dropView)
