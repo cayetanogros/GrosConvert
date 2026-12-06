@@ -1,0 +1,131 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "%lld archivos listos": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld archivo listo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld archivos listos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld con error": {},
+    "%lld de %lld archivos listos": {},
+    "%lld pesan más que el original: elige en la ventana": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pesa más que el original: elige en la ventana"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pesan más que el original: elige en la ventana"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Abrir al iniciar sesión": {},
+    "Abrir ventana principal": {},
+    "Abrir…": {},
+    "Acciones rápidas de Finder": {},
+    "Activar o desactivar en Ajustes del Sistema…": {},
+    "Ahorro: %@ (%@)": {},
+    "Ajustes de GrosConvert": {},
+    "Ajustes…": {},
+    "Aprobar en Ajustes del Sistema…": {},
+    "Añadir": {},
+    "Cada archivo conserva su formato y solo se comprime.": {},
+    "Calidad": {},
+    "Cancelado": {},
+    "Clic derecho sobre imágenes > Acciones rápidas: Comprimir y Convertir a WebP, JPG o PNG. Usan la última calidad guardada.": {},
+    "Conservar original": {},
+    "El PDF no tiene páginas": {},
+    "Elegir archivos…": {},
+    "En cola": {},
+    "Es la calidad con la que empieza cada formato. El slider de la ventana y de la barra de menús la actualiza, y las Acciones rápidas usan el último valor.": {},
+    "Estimación para %lld archivos pendientes": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Estimación para %lld archivo pendiente"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Estimación para %lld archivos pendientes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Formato": {},
+    "Formato no admitido": {},
+    "Formato por defecto": {},
+    "General": {},
+    "GrosConvert": {},
+    "GrosConvert seguirá disponible en la barra de menús.": {},
+    "Guardado sin pérdida: con menos colores perdía demasiada calidad": {},
+    "Guardar igualmente": {},
+    "Igual": {},
+    "JPG, PNG, WebP, HEIC, AVIF o PDF. El resultado se guarda junto al original.": {},
+    "La transparencia se rellenó con blanco": {},
+    "Mantener formato": {},
+    "Mostrar en Finder": {},
+    "Mostrar original en Finder": {},
+    "No se pudo crear el %@": {},
+    "No se pudo guardar en la carpeta del original": {},
+    "No se pudo leer el archivo": {},
+    "Ocultar el icono del Dock": {},
+    "PNG: 100 es sin pérdida. Por debajo se reduce la paleta de colores.": {},
+    "Pesa más que el original": {},
+    "Procesando": {},
+    "Procesar": {},
+    "Quitar de la lista": {},
+    "Restablecer valores recomendados": {},
+    "Salir de GrosConvert": {},
+    "Se conservó el original": {},
+    "Sin ahorro de espacio": {},
+    "Solo comprimir": {},
+    "Suelta archivos sobre el icono de la barra de menús para procesarlos con estos ajustes.": {},
+    "Suelta tus imágenes aquí": {},
+    "Sufijo": {},
+    "Vaciar lista": {},
+    "Varias imágenes se unen en un PDF, una página por imagen.": {},
+    "Ventana principal": {},
+    "calculando…": {},
+    "foto.jpg se guarda como foto%@.webp. Nunca se sobrescribe: si ya existe, se numera.": {},
+    "incluida en el PDF": {},
+    "≈ %@": {}
+  },
+  "version": "1.0"
+}

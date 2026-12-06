@@ -1,0 +1,7 @@
+// Signing. For development the app is signed "to run locally" (ad-hoc), which needs no
+// Apple account. For distribution, scripts/release.sh overrides these with your
+// Developer ID: set DEVELOPMENT_TEAM here (or export TEAM_ID) once you have it.
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+OTHER_CODE_SIGN_FLAGS = --timestamp=none
