@@ -19,7 +19,7 @@ Estado de cada fase: compilada, probada por Claude y lo que tienes que comprobar
 ```
 ./Packages/GrosKit/test.sh
 ```
-Son 24 tests (47 casos) y todos pasan. Cubren:
+Son 27 tests (50 casos) y todos pasan. Cubren:
 - las 25 combinaciones entre formatos de imagen;
 - el GPS;
 - la orientación;
@@ -33,7 +33,8 @@ Son 24 tests (47 casos) y todos pasan. Cubren:
 - que los errores no paren el lote;
 - el camino de libavif;
 - una imagen de 24 MP;
-- la estimación.
+- la estimación;
+- los ajustes guardados (slider y compatibilidad con versiones anteriores).
 
 **Pendiente o limitaciones.**
 - Los PNG de 16 bits y las imágenes HDR se pasan a 8 bits, incluso con calidad 100.

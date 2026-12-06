@@ -23,6 +23,17 @@ public struct ConversionSettings: Codable, Sendable, Equatable {
 
     public static let defaultSuffix = "-min"
 
+    /// Missing keys fall back to defaults, so settings saved by older versions survive updates.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let defaults = ConversionSettings()
+        target = try container.decodeIfPresent(OutputTarget.self, forKey: .target) ?? defaults.target
+        qualities = defaults.qualities.merging(
+            try container.decodeIfPresent([ImageFormat: Int].self, forKey: .qualities) ?? [:]) { $1 }
+        keepFormatQuality = try container.decodeIfPresent(Int.self, forKey: .keepFormatQuality) ?? defaults.keepFormatQuality
+        suffix = try container.decodeIfPresent(String.self, forKey: .suffix) ?? defaults.suffix
+    }
+
     public static var recommendedQualities: [ImageFormat: Int] {
         Dictionary(uniqueKeysWithValues: ImageFormat.allCases.map { ($0, $0.recommendedQuality) })
     }
