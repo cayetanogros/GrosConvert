@@ -33,18 +33,24 @@ enum ImageLoader {
               let height = properties[kCGImagePropertyPixelHeight] as? Int else {
             throw ConversionError.unreadable
         }
-        // The thumbnail API at full size is the simplest way to get a full-resolution
-        // image with the EXIF orientation applied to the pixels.
-        let thumbnailOptions: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: max(width, height),
-            kCGImageSourceShouldCacheImmediately: true,
-        ]
-        guard let image = CGImageSourceCreateThumbnailAtIndex(source, index, thumbnailOptions as CFDictionary)
-                ?? CGImageSourceCreateImageAtIndex(source, index, nil) else {
-            throw ConversionError.unreadable
+        // Decode once, up front: later steps draw the image more than once.
+        let decodeOptions = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
+        let orientation = properties[kCGImagePropertyOrientation] as? Int ?? 1
+        let image: CGImage?
+        if orientation == 1 {
+            image = CGImageSourceCreateImageAtIndex(source, index, decodeOptions)
+        } else {
+            // The thumbnail API at full size applies the EXIF orientation to the pixels.
+            // It costs an extra copy, so it is only used when the image is rotated.
+            let thumbnailOptions: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: max(width, height),
+                kCGImageSourceShouldCacheImmediately: true,
+            ]
+            image = CGImageSourceCreateThumbnailAtIndex(source, index, thumbnailOptions as CFDictionary)
         }
+        guard let image else { throw ConversionError.unreadable }
         let dpi = (properties[kCGImagePropertyDPIWidth] as? NSNumber).map { CGFloat($0.doubleValue) } ?? 72
         return SourceImage(
             image: image,

@@ -157,18 +157,27 @@ public enum ConversionEngine {
         }
     }
 
-    /// Rough peak memory a task needs, so the batch can avoid decoding several huge files at once.
-    public static func estimatedMemoryCost(of task: ConversionTask) -> Int {
-        let perPixel = 12 // decoded image + converted copy + encoder working set, in bytes
-        let largest = task.inputs.map { url -> Int in
-            if ImageFormat(contentsOf: url) == .pdf { return 2480 * 3508 } // A4 at the render scale, generous
+    /// Peak memory a task needs, so the batch never decodes several huge files at once.
+    /// Bytes per pixel were measured on 24 MP photos running four at a time.
+    public static func estimatedMemoryCost(of task: ConversionTask, settings: ConversionSettings) -> Int {
+        let largest = task.inputs.map { url -> (pixels: Int, format: ImageFormat?) in
+            let format = ImageFormat(contentsOf: url)
+            if format == .pdf { return (1190 * 1684, format) } // A4 at the render scale
             guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
                   let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
                   let width = properties[kCGImagePropertyPixelWidth] as? Int,
-                  let height = properties[kCGImagePropertyPixelHeight] as? Int else { return 0 }
-            return width * height
-        }.max() ?? 0
-        return max(1, largest * perPixel)
+                  let height = properties[kCGImagePropertyPixelHeight] as? Int else { return (0, format) }
+            return (width * height, format)
+        }.max { $0.pixels < $1.pixels }
+        guard let largest else { return 1 }
+        let output = largest.format.map { settings.target.resolved(for: $0) } ?? .jpeg
+        let bytesPerPixel: Int
+        switch output {
+        case .avif: bytesPerPixel = AVIFEncoder.usesImageIO ? 48 : 24
+        case .webp, .png: bytesPerPixel = 24
+        case .jpeg, .heic, .pdf: bytesPerPixel = 16
+        }
+        return max(1, largest.pixels * bytesPerPixel)
     }
 
     static func fileSize(_ url: URL) -> Int64 {

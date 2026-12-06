@@ -14,7 +14,7 @@ enum WebPEncoder {
         var picture = WebPPicture()
         guard WebPPictureInit(&picture) != 0 else { throw ConversionError.encodingFailed(.webp) }
         defer { WebPPictureFree(&picture) }
-        picture.use_argb = 1
+        picture.use_argb = 0 // import straight to YUV: lossy encoding needs no extra ARGB copy
         picture.width = Int32(pixels.width)
         picture.height = Int32(pixels.height)
         let imported = pixels.hasTransparency

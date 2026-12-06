@@ -39,7 +39,7 @@ public enum BatchRunner {
             onUpdate(task.id, .failed(.cancelled))
             return
         }
-        let cost = ConversionEngine.estimatedMemoryCost(of: task)
+        let cost = ConversionEngine.estimatedMemoryCost(of: task, settings: settings)
         await MemoryGate.shared.acquire(cost)
         defer { Task { await MemoryGate.shared.release(cost) } }
         onUpdate(task.id, .started)
@@ -59,14 +59,16 @@ public enum BatchRunner {
 /// Caps the memory used by images decoded at the same time. A task bigger than the whole
 /// budget still runs, but alone.
 actor MemoryGate {
-    static let shared = MemoryGate(budget: Int(min(ProcessInfo.processInfo.physicalMemory / 4, 4 << 30)))
+    /// A sixth of RAM, between 1 and 2 GB: plenty for four 12 MP photos at once,
+    /// while 50 MP files run one or two at a time.
+    static let shared = MemoryGate(budget: Int(min(max(ProcessInfo.processInfo.physicalMemory / 6, 1 << 30), 2 << 30)))
 
     private let budget: Int
     private var inUse = 0
     private var waiters: [(cost: Int, continuation: CheckedContinuation<Void, Never>)] = []
 
     init(budget: Int) {
-        self.budget = max(budget, 256 << 20)
+        self.budget = budget
     }
 
     func acquire(_ cost: Int) async {
