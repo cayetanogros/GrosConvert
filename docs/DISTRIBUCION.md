@@ -25,7 +25,7 @@ GrosConvert se descarga desde tu web, así que va firmado con **Developer ID** y
    ```
    TEAM_ID=ABCDE12345 ./scripts/release.sh
    ```
-3. El resultado queda en `dist/GrosConvert-<versión>.dmg`, firmado, notarizado y grapado. Ya se puede subir a la web.
+3. El resultado queda en `dist/GrosConvert-<versión>.dmg`, firmado, notarizado y grapado. Ya se puede subir a la web. El script deja también una copia con nombre fijo, `dist/GrosConvert.dmg`: súbela a cada release de GitHub junto a la otra, porque el enlace de descarga del README (`releases/latest/download/GrosConvert.dmg`) depende de ella.
 
 Qué hace el script:
 1. `xcodegen generate` y `xcodebuild archive` en Release, con hardened runtime, la identidad Developer ID y sello de tiempo.

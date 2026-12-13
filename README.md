@@ -2,6 +2,34 @@
 
 Compresor y convertidor de imágenes nativo para macOS 13 o posterior. Convierte entre JPG, PNG, WebP, HEIC, AVIF y PDF, y reduce el peso con un único control de calidad. Se usa de tres formas: desde la ventana principal, desde las Acciones rápidas de Finder y desde la barra de menús.
 
+**[Descargar GrosConvert para macOS](https://github.com/cayetanogros/GrosConvert/releases/latest/download/GrosConvert.dmg)** · macOS 13 o posterior, Mac con chip Apple (M1 o posterior)
+
+## Descargar e instalar
+
+1. Descarga [`GrosConvert.dmg`](https://github.com/cayetanogros/GrosConvert/releases/latest/download/GrosConvert.dmg): es siempre la última versión. Las anteriores están en [Releases](https://github.com/cayetanogros/GrosConvert/releases).
+2. Ábrelo y arrastra GrosConvert a Aplicaciones.
+3. Antes de abrirla por primera vez, quita la marca de cuarentena: ver [Si macOS no deja abrirla](#si-macos-no-deja-abrirla).
+
+### Si macOS no deja abrirla
+
+GrosConvert no está firmada con un certificado de Apple Developer ni notarizada por Apple. Al descargarla, el
+navegador le pone la marca de cuarentena y macOS la bloquea la primera vez: avisa de que Apple no ha podido
+verificarla y propone moverla a la papelera. La app no está dañada; basta con quitarle esa marca.
+
+Después de arrastrarla a Aplicaciones y antes de abrirla, abre Terminal (Aplicaciones > Utilidades), pega
+esta línea y pulsa Intro:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/GrosConvert.app
+```
+
+Ya se abre con doble clic. El comando solo quita la marca a GrosConvert: no desactiva Gatekeeper ni cambia ningún
+ajuste del Mac. Repítelo cada vez que descargues una versión nueva y, si guardaste la app en otra carpeta,
+cambia la ruta.
+
+Sin Terminal: intenta abrirla, cierra el aviso sin mandarla a la papelera y ve a Ajustes del Sistema >
+Privacidad y seguridad > "Abrir igualmente".
+
 ## Estructura
 
 ```

@@ -75,4 +75,7 @@ echo "==> Gatekeeper check"
 spctl -a -t exec -vv "$APP"
 spctl -a -t open --context context:primary-signature -vv "$DMG"
 
-echo "Done: $DMG"
+# Same image under a fixed name: upload it to every release too, so
+# releases/latest/download/GrosConvert.dmg always serves the newest version.
+cp "$DMG" "$DIST/GrosConvert.dmg"
+echo "Done: $DMG and $DIST/GrosConvert.dmg"
