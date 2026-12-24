@@ -20,7 +20,7 @@ struct MenuBarPanel: View {
             }
             FormatPicker(target: $settings.target, style: .menu)
             QualitySlider(value: $settings.sliderQuality, target: settings.target)
-            Label("Suelta archivos sobre el icono de la barra de menús para procesarlos con estos ajustes.",
+            Label("Suelta archivos sobre el icono de la barra de menús para procesarlos al momento con estos ajustes. Se guarda una copia junto al original.",
                   systemImage: "arrow.down.to.line")
                 .font(.caption)
                 .foregroundStyle(.secondary)

@@ -21,7 +21,7 @@ extension ConversionError {
         case .unreadable: String(localized: "No se pudo leer el archivo")
         case .encodingFailed(let format): String(localized: "No se pudo crear el \(format.displayName)")
         case .emptyPDF: String(localized: "El PDF no tiene páginas")
-        case .writeFailed: String(localized: "No se pudo guardar en la carpeta del original")
+        case .writeFailed: String(localized: "No se pudo guardar en la carpeta de destino")
         case .cancelled: String(localized: "Cancelado")
         }
     }

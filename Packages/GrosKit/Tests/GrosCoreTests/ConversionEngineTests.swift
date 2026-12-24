@@ -118,6 +118,69 @@ struct ConversionEngineTests {
         #expect(third.lastPathComponent == "foto-min-3.webp")
     }
 
+    private func process(_ url: URL, _ settings: ConversionSettings) throws -> [URL] {
+        try ConversionEngine.process(ConversionEngine.tasks(for: [url], settings: settings)[0], settings: settings).commit()
+    }
+
+    private func files() throws -> [String] {
+        try FileManager.default.contentsOfDirectory(atPath: fixtures.directory.path).sorted()
+    }
+
+    @Test("Overwrite replaces the original, keeping its name and permissions")
+    func overwrite() throws {
+        let written = try fixtures.write(Fixtures.image(width: 800, height: 600), as: .jpeg, name: "foto", gps: false)
+        let source = fixtures.directory.appendingPathComponent("foto.JPEG")
+        try FileManager.default.moveItem(at: written, to: source)
+        try FileManager.default.setAttributes([.posixPermissions: 0o640], ofItemAtPath: source.path)
+        let before = try Data(contentsOf: source).count
+        #expect(try process(source, ConversionSettings(keepFormatQuality: 40, overwritesOriginal: true)) == [source])
+        #expect(try files() == ["foto.JPEG"])
+        #expect(try Data(contentsOf: source).count < before)
+        #expect(Fixtures.decoded(source)?.width == 800)
+        let mode = try FileManager.default.attributesOfItem(atPath: source.path)[.posixPermissions] as? Int
+        #expect(mode == 0o640)
+    }
+
+    @Test("Overwrite leaves the original alone when the format changes")
+    func overwriteOtherFormat() throws {
+        let source = try fixtures.write(Fixtures.image(), as: .png, name: "foto", gps: false)
+        let before = try Data(contentsOf: source)
+        _ = try process(source, ConversionSettings(target: .format(.webp), overwritesOriginal: true))
+        #expect(try files() == ["foto-min.webp", "foto.png"])
+        #expect(try Data(contentsOf: source) == before)
+    }
+
+    @Test("Overwrite follows symlinks and refuses read-only files")
+    func overwriteSpecialFiles() throws {
+        let settings = ConversionSettings(keepFormatQuality: 40, overwritesOriginal: true)
+        let source = try fixtures.write(Fixtures.image(), as: .jpeg, name: "foto", gps: false)
+        let link = fixtures.directory.appendingPathComponent("link.jpg")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: source)
+        let before = try Data(contentsOf: source)
+        _ = try process(link, settings)
+        #expect(try FileManager.default.destinationOfSymbolicLink(atPath: link.path) == source.path)
+        let compressed = try Data(contentsOf: source)
+        #expect(compressed != before)
+
+        try FileManager.default.setAttributes([.posixPermissions: 0o444], ofItemAtPath: source.path)
+        #expect(throws: ConversionError.self) { try process(source, settings) }
+        #expect(try Data(contentsOf: source) == compressed)
+    }
+
+    @Test("Output folder: new files go there; a missing folder fails")
+    func outputFolder() throws {
+        let source = try fixtures.write(Fixtures.image(), as: .jpeg, name: "foto", gps: false)
+        let folder = fixtures.directory.appendingPathComponent("salida", isDirectory: true)
+        var settings = ConversionSettings(target: .format(.webp), outputFolder: folder)
+        #expect(throws: ConversionError.self) { try process(source, settings) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        #expect(try process(source, settings).map(\.lastPathComponent) == ["foto-min.webp"])
+        settings.overwritesOriginal = true // still a new file: the format changes
+        #expect(try process(source, settings).map(\.lastPathComponent) == ["foto-min-2.webp"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).count == 2)
+        #expect(try files() == ["foto.jpg", "salida"])
+    }
+
     @Test("Custom suffix")
     func suffix() throws {
         let source = try fixtures.write(Fixtures.image(), as: .jpeg, name: "foto", gps: false)

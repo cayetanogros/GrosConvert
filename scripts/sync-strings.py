@@ -9,7 +9,7 @@ import glob, json, re
 
 CATALOG = 'App/Resources/Localizable.xcstrings'
 INT_EXPR = {'summary.processed', 'total', 'summary.undecided', 'summary.failed',
-            'model.pendingItems.count', 'value', 'value.wrappedValue'}
+            'pending', 'files', 'value', 'value.wrappedValue'}
 CALL = re.compile(r'(?:\b(?:Text|Button|Label|Toggle|Picker|TextField|Section|LabeledContent)\(|\.help\(|String\(localized:)\s*"((?:[^"\\]|\\.)*)"')
 INTERP = re.compile(r'\\\(((?:[^()]|\([^()]*\))*)\)')
 
@@ -21,8 +21,10 @@ PLURALS = {
     "%lld archivos listos": plural("%lld archivo listo", "%lld archivos listos"),
     "%lld pesan más que el original: elige en la ventana":
         plural("%lld pesa más que el original: elige en la ventana", "%lld pesan más que el original: elige en la ventana"),
-    "Estimación para %lld archivos pendientes":
-        plural("Estimación para %lld archivo pendiente", "Estimación para %lld archivos pendientes"),
+    "Estimación para %lld archivos sin procesar":
+        plural("Estimación para %lld archivo sin procesar", "Estimación para %lld archivos sin procesar"),
+    "%lld archivos guardados": plural("%lld archivo guardado", "%lld archivos guardados"),
+    "Sobrescribir %lld archivos": plural("Sobrescribir %lld archivo", "Sobrescribir %lld archivos"),
 }
 
 keys = set()

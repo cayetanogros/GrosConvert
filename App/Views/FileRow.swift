@@ -4,6 +4,7 @@ import SwiftUI
 struct FileRow: View {
     @ObservedObject var item: FileItem
     @EnvironmentObject private var model: BatchModel
+    @EnvironmentObject private var settings: AppSettings
     @State private var isHovered = false
 
     var body: some View {
@@ -75,9 +76,17 @@ struct FileRow: View {
                 Image(systemName: "arrow.right").font(.caption2)
                 Text(Formatting.bytes(result.outputByteCount)).foregroundStyle(.orange)
             case .pending:
-                if let estimate = item.estimatedBytes {
+                switch item.estimate {
+                case .bytes(let estimate):
                     Image(systemName: "arrow.right").font(.caption2)
-                    Text("≈ \(Formatting.bytes(estimate))")
+                    Text("≈ \(Formatting.bytes(estimate))").foregroundStyle(.primary)
+                case .calculating:
+                    Text("calculando…")
+                case .unavailable:
+                    Text("sin estimación")
+                }
+                if let format = item.format, settings.conversion.replacesOriginal(of: format) {
+                    Text("· se sobrescribirá").foregroundStyle(.orange)
                 }
             default:
                 EmptyView()
@@ -91,8 +100,11 @@ struct FileRow: View {
     private var status: some View {
         switch item.state {
         case .pending:
-            if let estimate = item.estimatedBytes, item.originalBytes > 0 {
-                SavingsBadge(original: item.originalBytes, result: estimate, estimated: true)
+            HStack(spacing: 8) {
+                Text("Sin procesar").font(.caption).foregroundStyle(.secondary)
+                if case .bytes(let estimate) = item.estimate, item.originalBytes > 0 {
+                    SavingsBadge(original: item.originalBytes, result: estimate, estimated: true)
+                }
             }
         case .queued:
             Text("En cola").font(.caption).foregroundStyle(.secondary)
@@ -105,6 +117,10 @@ struct FileRow: View {
                         .foregroundStyle(.yellow)
                         .help(warnings.map(\.message).sorted().joined(separator: "\n"))
                 }
+                Label(item.replacedOriginal ? String(localized: "Sobrescrito") : String(localized: "Guardado"),
+                      systemImage: "checkmark.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.green)
                 if let bytes, item.originalBytes > 0 {
                     SavingsBadge(original: item.originalBytes, result: bytes)
                 }
@@ -118,13 +134,14 @@ struct FileRow: View {
                 .buttonStyle(.plain)
                 .help("Mostrar en Finder")
             }
-        case .needsDecision:
+        case .needsDecision(let result):
             HStack(spacing: 6) {
                 Text("Pesa más que el original")
                     .font(.caption)
                     .foregroundStyle(.orange)
                 Button("Conservar original") { model.keepOriginal(item) }
-                Button("Guardar igualmente") { model.saveAnyway(item) }
+                Button(result.replacesOriginal ? String(localized: "Sobrescribir igualmente")
+                                               : String(localized: "Guardar igualmente")) { model.saveAnyway(item) }
             }
             .controlSize(.small)
         case .keptOriginal:

@@ -29,21 +29,37 @@ final class BatchModel: ObservableObject {
     var isProcessing: Bool { runningBatches > 0 }
     var pendingItems: [FileItem] { items.filter(\.isPending) }
 
+    /// Waiting files that will be replaced by their compressed version.
+    var pendingReplacements: [FileItem] {
+        pendingItems.filter { $0.format.map(settings.conversion.replacesOriginal(of:)) ?? false }
+    }
+
+    enum PendingTotals {
+        case calculating
+        case unavailable
+        /// Only counts files that can be estimated, so both sizes are comparable.
+        case estimated(original: Int64, result: Int64, files: Int)
+    }
+
     /// Totals for the files waiting to be processed (the live estimate in the window).
-    var pendingTotals: (original: Int64, estimated: Int64?) {
-        let pending = pendingItems
-        let original = pending.reduce(0) { $0 + $1.originalBytes }
-        var estimated: Int64 = 0
-        for item in pending {
-            guard let value = item.estimatedBytes else { return (original, nil) }
-            estimated += value
+    var pendingTotals: PendingTotals {
+        var original: Int64 = 0, result: Int64 = 0, files = 0
+        for item in pendingItems {
+            switch item.estimate {
+            case .calculating: return .calculating
+            case .unavailable: continue
+            case .bytes(let bytes):
+                original += item.originalBytes
+                result += bytes
+                files += 1
+            }
         }
-        return (original, estimated)
+        return files == 0 ? .unavailable : .estimated(original: original, result: result, files: files)
     }
 
     // MARK: - Adding and removing
 
-    /// Adds files (folders are expanded). Files already waiting in the list are not added twice.
+    /// Adds files (folders are expanded) to wait for Process; nothing is written yet. Files already waiting in the list are not added twice.
     @discardableResult
     func add(_ urls: [URL], pinnedSettings: ConversionSettings? = nil) -> [FileItem] {
         let waiting = Set(pendingItems.filter { $0.pinnedSettings == nil }.map(\.url))
@@ -52,7 +68,7 @@ final class BatchModel: ObservableObject {
             .filter { (pinnedSettings != nil || !waiting.contains($0)) && seen.insert($0).inserted }
             .map { url -> FileItem in
                 let item = FileItem(url: url, pinnedSettings: pinnedSettings)
-                if ImageFormat(contentsOf: url) == nil { item.state = .failed(.unsupportedInput) }
+                if item.format == nil { item.state = .failed(.unsupportedInput) }
                 item.loadThumbnail()
                 return item
             }
@@ -78,8 +94,8 @@ final class BatchModel: ObservableObject {
 
     // MARK: - Processing
 
-    /// Files dropped or chosen by the user. Loose files are processed right away with the
-    /// current settings; folders are expanded into a preview that waits for Process.
+    /// Files dropped on the menu bar icon, where there is no preview: loose files are processed
+    /// right away; folders wait in the window for Process.
     /// Returns true when something was left waiting for Process.
     @discardableResult
     func intake(_ urls: [URL]) -> Bool {
@@ -101,10 +117,13 @@ final class BatchModel: ObservableObject {
     }
 
     /// Process right away with the saved settings, optionally forcing an output format
-    /// (Finder Quick Actions force one).
+    /// (Finder Quick Actions force one). There is no preview here, and any app can trigger a
+    /// Quick Action URL, so this always creates new files next to the originals.
     func processNow(_ urls: [URL], target: OutputTarget? = nil) {
         var snapshot = settings.conversion
         if let target { snapshot.target = target }
+        snapshot.overwritesOriginal = false
+        snapshot.outputFolder = nil
         run(add(urls, pinnedSettings: snapshot).filter(\.isPending), settings: snapshot)
     }
 
@@ -203,13 +222,13 @@ final class BatchModel: ObservableObject {
         estimateTask?.cancel()
         let pending = pendingItems.filter { $0.pinnedSettings == nil }
         guard !pending.isEmpty else { return }
-        let settings = settings.conversion
         let jobs = pending.map { ($0.id, $0.url) }
         let rows = Dictionary(uniqueKeysWithValues: pending.map { ($0.id, $0) })
         let estimator = estimator
         estimateTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 250_000_000)
-            guard !Task.isCancelled, self != nil else { return }
+            // Read after the wait: @Published notifies before the new value is stored.
+            guard !Task.isCancelled, let settings = self?.settings.conversion else { return }
             await withTaskGroup(of: (UUID, Int64?).self) { group in
                 var queue = jobs[...]
                 func enqueue() {
@@ -220,7 +239,7 @@ final class BatchModel: ObservableObject {
                 for await (id, value) in group {
                     if Task.isCancelled { group.cancelAll(); break }
                     self?.objectWillChange.send()
-                    rows[id]?.estimatedBytes = value
+                    rows[id]?.estimate = value.map { .bytes($0) } ?? .unavailable
                     enqueue()
                 }
             }

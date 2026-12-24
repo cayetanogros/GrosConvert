@@ -33,6 +33,9 @@ final class AppSettings: ObservableObject {
         let defaultTarget = defaults.data(forKey: Key.defaultTarget)
             .flatMap { try? decoder.decode(OutputTarget.self, from: $0) } ?? .keepFormat
         conversion.target = defaultTarget
+        // The window always starts on "Sobrescribir"; the menu bar and Quick Actions ignore it.
+        conversion.overwritesOriginal = true
+        conversion.outputFolder = nil
         self.conversion = conversion
         self.defaultTarget = defaultTarget
         hideDockIcon = defaults.bool(forKey: Key.hideDockIcon)

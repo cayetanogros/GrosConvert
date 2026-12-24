@@ -10,7 +10,7 @@ Estado de cada fase: compilada, probada por Claude y lo que tienes que comprobar
 - Imágenes a un único PDF, y páginas de PDF a imágenes.
 - Recompresión de PDF.
 - Orientación EXIF, borrado de GPS, perfiles de color y transparencia.
-- Nombres de salida sin sobrescribir.
+- Nombres de salida sin sobrescribir, salvo que se pida sustituir el original.
 - Detección de "pesa más que el original".
 - Lotes concurrentes con límite de memoria.
 - Estimación de peso.
@@ -19,7 +19,7 @@ Estado de cada fase: compilada, probada por Claude y lo que tienes que comprobar
 ```
 ./Packages/GrosKit/test.sh
 ```
-Son 27 tests (50 casos) y todos pasan. Cubren:
+Son 31 tests y todos pasan. Cubren:
 - las 25 combinaciones entre formatos de imagen;
 - el GPS;
 - la orientación;
@@ -27,6 +27,7 @@ Son 27 tests (50 casos) y todos pasan. Cubren:
 - el perfil P3;
 - la numeración;
 - el sufijo;
+- sobrescribir el original y guardar en otra carpeta;
 - los PDF (unir, separar y comprimir);
 - que a menor calidad salga un archivo menor;
 - la detección de "pesa más";
@@ -46,11 +47,8 @@ Son 27 tests (50 casos) y todos pasan. Cubren:
 ## Fase 2. Ventana principal
 
 **Qué incluye.**
-- Arrastrar y soltar:
-  - **Archivos sueltos**: se procesan al momento con el formato y la calidad elegidos.
-  - **Carpetas**: se muestran como vista previa (archivos, peso y estimación) y esperan al botón "Procesar N archivos".
-  - Si se sueltan las dos cosas a la vez, los archivos empiezan ya y la carpeta espera.
-  - La misma regla vale para "Elegir archivos…", "Añadir", Cmd+O y el icono del Dock.
+- Arrastrar y soltar archivos o carpetas: se muestran como vista previa (peso, estimación y "Sin procesar") y no se guarda nada hasta pulsar "Procesar N archivos". Lo mismo vale para "Elegir archivos…", "Añadir", Cmd+O y el icono del Dock.
+- Destino, con tres opciones: "Junto al original", "Sobrescribir" (la elegida al abrir la app) y "En otra carpeta". Sobrescribir solo afecta a los archivos que mantienen su formato.
 - Lista con miniatura, nombre, peso original, peso final (estimado antes de procesar y real después) y estado.
 - Selector de formato, slider de calidad con una pista para PNG/PDF, total estimado con su %, y botón Procesar (también con la tecla Intro).
 - En las filas cuyo resultado pesa más que el original: botones "Conservar original" y "Guardar igualmente".
@@ -63,12 +61,12 @@ Son 27 tests (50 casos) y todos pasan. Cubren:
 
 **Cómo probarla tú.**
 1. `./scripts/build-dev.sh --run` (o el botón Run de Xcode).
-2. Elige WebP y arrastra varias fotos. Deben procesarse solas, sin pulsar nada. Comprueba que aparecen `foto-min.webp` junto a cada original, una notificación con el ahorro y, al pulsar "Mostrar en Finder", Finder con los archivos seleccionados.
-3. Arrastra una carpeta. Debe quedar como vista previa con el peso estimado y el botón "Procesar N archivos". Mueve el slider: la estimación cambia sin bloquear la ventana. Pulsa el botón para procesarla.
-4. Vuelve a soltar las mismas fotos: ahora deben crearse `foto-min-2.webp` (nunca se sobrescribe).
-5. Elige JPG y suelta un PNG transparente: la fila debe mostrar un aviso amarillo (transparencia rellenada con blanco).
-6. Elige PNG con calidad 100 y suelta un JPG: debe salir "Pesa más que el original" con los dos botones.
-7. Elige PDF y suelta 3 imágenes a la vez: debe salir un único PDF de 3 páginas, en el orden en que se soltaron.
+2. Elige WebP y arrastra varias fotos. Deben quedar como "Sin procesar", con el peso estimado y su %, sin crear ningún archivo. Mueve el slider: la estimación cambia sin bloquear la ventana.
+3. Pulsa "Procesar N archivos". Comprueba que aparecen `foto-min.webp` junto a cada original y una notificación con el ahorro. Si repites, se crean `foto-min-2.webp`.
+4. Con una copia de un PNG, elige PNG, elige "Sobrescribir" y pulsa "Sobrescribir 1 archivo": el archivo mantiene su nombre y pesa menos. Después elige "En otra carpeta" y procesa otro: debe aparecer en esa carpeta.
+5. Elige JPG, suelta un PNG transparente y procésalo: la fila debe mostrar un aviso amarillo (transparencia rellenada con blanco).
+6. Elige PNG con calidad 100, suelta un JPG y procésalo: debe salir "Pesa más que el original" con los dos botones.
+7. Elige PDF y suelta 3 imágenes a la vez y procésalas: debe salir un único PDF de 3 páginas, en el orden en que se soltaron.
 
 ## Fase 3. Barra de menús y Ajustes
 

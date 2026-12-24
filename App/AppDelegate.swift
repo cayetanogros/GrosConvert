@@ -36,9 +36,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
                 files.append(url)
             }
         }
-        // Dropped on the Dock icon or "Open With": same rule as dropping on the window.
+        // Dropped on the Dock icon or "Open With": same as dropping on the window.
         if !files.isEmpty {
-            model.intake(files)
+            model.add(files)
             showMainWindow()
         }
     }
@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     func showMainWindow() {
         if mainWindow == nil {
-            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 540),
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 700),
                                   styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                                   backing: .buffered, defer: false)
             window.title = "GrosConvert"
@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             window.isReleasedWhenClosed = false
             window.contentViewController = NSHostingController(
                 rootView: MainView().environmentObject(model).environmentObject(settings))
-            window.setContentSize(NSSize(width: 760, height: 540))
+            window.setContentSize(NSSize(width: 760, height: 700))
             window.center()
             window.setFrameAutosaveName("MainWindow")
             mainWindow = window
@@ -90,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     func openFiles() {
         let urls = FileDrop.chooseFiles()
         guard !urls.isEmpty else { return }
-        model.intake(urls)
+        model.add(urls)
         showMainWindow()
     }
 

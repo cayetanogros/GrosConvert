@@ -1,6 +1,29 @@
 {
   "sourceLanguage": "es",
   "strings": {
+    "%@ · Cambiar…": {},
+    "%lld archivos guardados": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld archivo guardado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld archivos guardados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld archivos listos": {
       "localizations": {
         "es": {
@@ -58,15 +81,19 @@
     "Aprobar en Ajustes del Sistema…": {},
     "Añadir": {},
     "Cada archivo conserva su formato y solo se comprime.": {},
+    "Calculando reducción…": {},
     "Calidad": {},
     "Cancelado": {},
     "Clic derecho sobre imágenes > Acciones rápidas: Comprimir y Convertir a WebP, JPG o PNG. Usan la última calidad guardada.": {},
     "Conservar original": {},
+    "Crea una copia nueva": {},
     "El PDF no tiene páginas": {},
     "Elegir archivos…": {},
+    "Elegir carpeta…": {},
     "En cola": {},
+    "En otra carpeta": {},
     "Es la calidad con la que empieza cada formato. El slider de la ventana y de la barra de menús la actualiza, y las Acciones rápidas usan el último valor.": {},
-    "Estimación para %lld archivos pendientes": {
+    "Estimación para %lld archivos sin procesar": {
       "localizations": {
         "es": {
           "variations": {
@@ -74,13 +101,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Estimación para %lld archivo pendiente"
+                  "value": "Estimación para %lld archivo sin procesar"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Estimación para %lld archivos pendientes"
+                  "value": "Estimación para %lld archivos sin procesar"
                 }
               }
             }
@@ -94,17 +121,24 @@
     "General": {},
     "GrosConvert": {},
     "GrosConvert seguirá disponible en la barra de menús.": {},
+    "Guardado": {},
     "Guardado sin pérdida: con menos colores perdía demasiada calidad": {},
+    "Guardar aquí": {},
     "Guardar igualmente": {},
     "Igual": {},
+    "Junto al original": {},
     "La transparencia se rellenó con blanco": {},
-    "Los archivos se procesan al soltarlos con el formato y la calidad de abajo. Las carpetas se muestran antes para que confirmes.": {},
+    "Los PDF pierden enlaces, anotaciones y formularios.": {},
+    "Los archivos que mantienen su formato se sustituyen por la versión comprimida.": {},
+    "Los originales se sustituyen y no se puede deshacer.": {},
+    "Los que cambian de formato se guardan aparte, junto al original.": {},
     "Mantener formato": {},
     "Mostrar en Finder": {},
     "Mostrar original en Finder": {},
     "No se pudo crear el %@": {},
-    "No se pudo guardar en la carpeta del original": {},
+    "No se pudo guardar en la carpeta de destino": {},
     "No se pudo leer el archivo": {},
+    "No se sobrescribe nada: al cambiar de formato se crea un archivo nuevo junto al original.": {},
     "Ocultar el icono del Dock": {},
     "PNG: 100 es sin pérdida. Por debajo se reduce la paleta de colores.": {},
     "Pesa más que el original": {},
@@ -137,16 +171,48 @@
     "Salir de GrosConvert": {},
     "Se conservó el original": {},
     "Sin ahorro de espacio": {},
+    "Sin estimación": {},
+    "Sin procesar": {},
+    "Sobrescribir": {},
+    "Sobrescribir %lld archivos": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sobrescribir %lld archivo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sobrescribir %lld archivos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Sobrescribir igualmente": {},
+    "Sobrescrito": {},
     "Solo comprimir": {},
-    "Suelta archivos sobre el icono de la barra de menús para procesarlos con estos ajustes.": {},
+    "Suelta archivos sobre el icono de la barra de menús para procesarlos al momento con estos ajustes. Se guarda una copia junto al original.": {},
     "Suelta tus imágenes aquí": {},
     "Sufijo": {},
+    "Sustituye el original": {},
     "Vaciar lista": {},
     "Varias imágenes se unen en un PDF, una página por imagen.": {},
     "Ventana principal": {},
+    "Verás cuánto se reduce cada archivo antes de guardar nada. Se procesan cuando pulses el botón.": {},
     "calculando…": {},
-    "foto.jpg se guarda como foto%@.webp. Nunca se sobrescribe: si ya existe, se numera.": {},
+    "foto.jpg se guarda como foto%@.webp. Si ya existe, se numera. El original solo se sobrescribe si lo activas en la ventana principal.": {},
     "incluida en el PDF": {},
+    "sin estimación": {},
+    "· se sobrescribirá": {},
+    "¿Dónde se guarda el resultado?": {},
     "≈ %@": {}
   },
   "version": "1.0"

@@ -85,7 +85,12 @@ Se descartó libimagequant (el motor de pngquant) porque su licencia, GPLv3, no 
 - La app principal va sin sandbox (se distribuye con Developer ID y hardened runtime) para poder escribir junto al original sin pedir permisos.
 - Las Acciones rápidas son extensiones y macOS exige que tengan sandbox. Por eso no procesan nada ni leen los archivos: pasan las rutas a la app con `grosconvert://process?action=webp&path=...`, y la app las procesa con sus últimos ajustes.
 - Así los ajustes solo existen en un sitio (los UserDefaults de la app) y no hacen falta App Groups ni bookmarks con ámbito de seguridad.
-- Sobre el esquema de URL: cualquier app o web puede abrirlo. La app solo acepta rutas absolutas a archivos existentes (1.000 como máximo) y solo crea archivos nuevos al lado de los originales. Nunca sobrescribe, mueve ni borra nada.
+- Sobre el esquema de URL: cualquier app o web puede abrirlo. La app solo acepta rutas absolutas a archivos existentes (1.000 como máximo) y solo crea archivos nuevos al lado de los originales: por esta vía nunca sobrescribe, mueve ni borra nada, aunque "Sobrescribir" esté elegido en la ventana.
+
+**Guardar y sobrescribir.**
+- En la ventana, soltar archivos no guarda nada: se muestra el peso estimado y se espera al botón Procesar. La barra de menús y las Acciones rápidas procesan al momento y siempre crean una copia junto al original.
+- El resultado va junto al original o a la carpeta elegida en "En otra carpeta".
+- "Sobrescribir" solo sustituye los archivos que mantienen su formato. Si el formato cambia, se crea un archivo nuevo y el original se conserva. La sustitución es atómica (si falla, el original queda intacto) y no se puede deshacer. Es la opción elegida cada vez que se abre la app.
 
 **Rendimiento y memoria.**
 - Los lotes se procesan en paralelo (hasta 4 tareas) con Swift Concurrency y una "puerta" de memoria: cada tarea reserva memoria según los píxeles y el formato de salida, y el presupuesto es 1/6 de la RAM, entre 1 y 2 GB.

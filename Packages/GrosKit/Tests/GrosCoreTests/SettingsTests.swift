@@ -26,6 +26,7 @@ struct SettingsTests {
         #expect(settings.suffix == "_web")
         #expect(settings.target == .keepFormat)
         #expect(settings.keepFormatQuality == 80)
+        #expect(!settings.overwritesOriginal && settings.outputFolder == nil)
         #expect(settings.quality(for: .avif) == 80) // keep format
         #expect(settings.qualities[.avif] == ImageFormat.avif.recommendedQuality)
     }
@@ -34,6 +35,7 @@ struct SettingsTests {
     func roundTrip() throws {
         var settings = ConversionSettings(target: .format(.heic))
         settings.sliderQuality = 42
+        settings.outputFolder = URL(fileURLWithPath: "/tmp/salida", isDirectory: true)
         let decoded = try JSONDecoder().decode(ConversionSettings.self, from: JSONEncoder().encode(settings))
         #expect(decoded == settings)
     }

@@ -25,13 +25,15 @@ public struct ConversionTask: Identifiable, Hashable, Sendable {
     }
 }
 
-/// A file written to a temporary location, waiting to be committed next to the original.
+/// A file written to a temporary location, waiting to be committed to its final place.
 public struct PendingOutput: Sendable {
     public let temporaryURL: URL
     public let directory: URL
     public let baseName: String
     public let fileExtension: String
     public let byteCount: Int64
+    /// The file this output replaces, or nil to create a new one.
+    public let replacedOriginal: URL?
 }
 
 public struct ConversionResult: Sendable {
@@ -42,13 +44,18 @@ public struct ConversionResult: Sendable {
     let workDirectory: URL
 
     public var outputByteCount: Int64 { outputs.reduce(0) { $0 + $1.byteCount } }
+    public var replacesOriginal: Bool { outputs.contains { $0.replacedOriginal != nil } }
     public var isLargerThanOriginal: Bool { outputByteCount > originalByteCount }
 
-    /// Moves the outputs next to the original (never overwriting) and returns their final URLs.
+    /// Moves the outputs to their final place and returns their URLs. Existing files are never
+    /// overwritten, except the original itself when the settings asked for it.
     public func commit() throws -> [URL] {
         defer { try? FileManager.default.removeItem(at: workDirectory) }
         return try outputs.map {
-            try OutputNamer.commit($0.temporaryURL, to: $0.directory, baseName: $0.baseName, fileExtension: $0.fileExtension)
+            if let original = $0.replacedOriginal {
+                return try OutputNamer.replace(original, with: $0.temporaryURL)
+            }
+            return try OutputNamer.commit($0.temporaryURL, to: $0.directory, baseName: $0.baseName, fileExtension: $0.fileExtension)
         }
     }
 
@@ -82,7 +89,12 @@ public enum ConversionEngine {
                                progress: (Double) -> Void = { _ in }) throws -> ConversionResult {
         let inputs = task.inputs
         guard let first = inputs.first else { throw ConversionError.unsupportedInput }
-        let directory = first.deletingLastPathComponent()
+        var replacedOriginal: URL?
+        if case .convert(let url) = task.kind, let format = ImageFormat(contentsOf: url), settings.replacesOriginal(of: format) {
+            replacedOriginal = url
+        }
+        let directory = replacedOriginal?.resolvingSymlinksInPath().deletingLastPathComponent()
+            ?? settings.outputFolder ?? first.deletingLastPathComponent()
         let workDirectory = try makeWorkDirectory(near: directory)
         do {
             let originalBytes = inputs.reduce(Int64(0)) { $0 + fileSize($1) }
@@ -92,7 +104,8 @@ public enum ConversionEngine {
 
             func addOutput(_ url: URL, baseName: String, format: ImageFormat) {
                 outputs.append(PendingOutput(temporaryURL: url, directory: directory, baseName: baseName,
-                                             fileExtension: format.fileExtension, byteCount: fileSize(url)))
+                                             fileExtension: format.fileExtension, byteCount: fileSize(url),
+                                             replacedOriginal: replacedOriginal))
             }
 
             switch task.kind {
@@ -194,7 +207,7 @@ public enum ConversionEngine {
 
     private static func makeWorkDirectory(near directory: URL) throws -> URL {
         let fileManager = FileManager.default
-        // Same volume as the original, so committing is an atomic rename.
+        // Same volume as the destination, so committing is an atomic rename.
         if let url = try? fileManager.url(for: .itemReplacementDirectory, in: .userDomainMask,
                                           appropriateFor: directory, create: true) {
             return url

@@ -22,7 +22,7 @@ struct GeneralSettings: View {
         Form {
             Section {
                 TextField("Sufijo", text: $settings.conversion.suffix, prompt: Text(ConversionSettings.defaultSuffix))
-                Text("foto.jpg se guarda como foto\(settings.conversion.suffix).webp. Nunca se sobrescribe: si ya existe, se numera.")
+                Text("foto.jpg se guarda como foto\(settings.conversion.suffix).webp. Si ya existe, se numera. El original solo se sobrescribe si lo activas en la ventana principal.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Picker("Formato por defecto", selection: $settings.defaultTarget) {

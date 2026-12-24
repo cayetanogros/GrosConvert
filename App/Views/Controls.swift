@@ -24,9 +24,10 @@ struct QualitySlider: View {
     @Binding var value: Int
     let target: OutputTarget
     var showsHint = true
+    var alignment: HorizontalAlignment = .leading
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: alignment, spacing: 4) {
             HStack(spacing: 10) {
                 Text("Calidad")
                     .foregroundStyle(.secondary)
@@ -144,6 +145,16 @@ enum FileDrop {
             let ordered = urls.sorted { $0.0 < $1.0 }.map(\.1)
             MainActor.assumeIsolated { completion(ordered) }
         }
+    }
+
+    @MainActor
+    static func chooseOutputFolder() -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.prompt = String(localized: "Guardar aquí")
+        return panel.runModal() == .OK ? panel.url : nil
     }
 
     @MainActor

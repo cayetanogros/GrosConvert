@@ -17,19 +17,28 @@ final class FileItem: ObservableObject, Identifiable {
         case failed(ConversionError)
     }
 
+    enum Estimate: Equatable {
+        case calculating
+        case bytes(Int64)
+        case unavailable
+    }
+
     let id = UUID()
     let url: URL
     let originalBytes: Int64
+    /// Nil when the file is not a supported image or PDF.
+    let format: ImageFormat?
     /// Settings captured when the file came from the menu bar or a Quick Action.
     /// Nil means "use whatever the window shows when Process is pressed".
     let pinnedSettings: ConversionSettings?
 
     @Published var state: State = .pending
-    @Published var estimatedBytes: Int64?
+    @Published var estimate: Estimate = .calculating
     @Published var thumbnail: NSImage?
 
     init(url: URL, pinnedSettings: ConversionSettings? = nil) {
         self.url = url
+        format = ImageFormat(contentsOf: url)
         self.pinnedSettings = pinnedSettings
         originalBytes = Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
     }
@@ -40,6 +49,9 @@ final class FileItem: ObservableObject, Identifiable {
         if case .pending = state { return true }
         return false
     }
+
+    /// The finished file took the place of the original.
+    var replacedOriginal: Bool { outputs.contains(url) }
 
     var isActive: Bool {
         switch state {
