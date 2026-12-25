@@ -1,7 +1,16 @@
 {
   "sourceLanguage": "es",
   "strings": {
-    "%@ · Cambiar…": {},
+    "%@ · Cambiar…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Change…"
+          }
+        }
+      }
+    },
     "%lld archivos guardados": {
       "localizations": {
         "es": {
@@ -17,6 +26,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld archivos guardados"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file saved"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files saved"
                 }
               }
             }
@@ -43,11 +70,47 @@
               }
             }
           }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file ready"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files ready"
+                }
+              }
+            }
+          }
         }
       }
     },
-    "%lld con error": {},
-    "%lld de %lld archivos listos": {},
+    "%lld con error": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld failed"
+          }
+        }
+      }
+    },
+    "%lld de %lld archivos listos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld files ready"
+          }
+        }
+      }
+    },
     "%lld pesan más que el original: elige en la ventana": {
       "localizations": {
         "es": {
@@ -67,32 +130,257 @@
               }
             }
           }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld is larger than the original: choose in the window"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld are larger than the original: choose in the window"
+                }
+              }
+            }
+          }
         }
       }
     },
-    "Abrir al iniciar sesión": {},
-    "Abrir ventana principal": {},
-    "Abrir…": {},
-    "Acciones rápidas de Finder": {},
-    "Activar o desactivar en Ajustes del Sistema…": {},
-    "Ahorro: %@ (%@)": {},
-    "Ajustes de GrosConvert": {},
-    "Ajustes…": {},
-    "Aprobar en Ajustes del Sistema…": {},
-    "Añadir": {},
-    "Cada archivo conserva su formato y solo se comprime.": {},
-    "Calculando reducción…": {},
-    "Calidad": {},
-    "Cancelado": {},
-    "Clic derecho sobre imágenes > Acciones rápidas: Comprimir y Convertir a WebP, JPG o PNG. Usan la última calidad guardada.": {},
-    "Conservar original": {},
-    "Crea una copia nueva": {},
-    "El PDF no tiene páginas": {},
-    "Elegir archivos…": {},
-    "Elegir carpeta…": {},
-    "En cola": {},
-    "En otra carpeta": {},
-    "Es la calidad con la que empieza cada formato. El slider de la ventana y de la barra de menús la actualiza, y las Acciones rápidas usan el último valor.": {},
+    "Abrir al iniciar sesión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open at login"
+          }
+        }
+      }
+    },
+    "Abrir ventana principal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open main window"
+          }
+        }
+      }
+    },
+    "Abrir…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open…"
+          }
+        }
+      }
+    },
+    "Acciones rápidas de Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder Quick Actions"
+          }
+        }
+      }
+    },
+    "Activar o desactivar en Ajustes del Sistema…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on or off in System Settings…"
+          }
+        }
+      }
+    },
+    "Ahorro: %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved: %@ (%@)"
+          }
+        }
+      }
+    },
+    "Ajustes de GrosConvert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GrosConvert Settings"
+          }
+        }
+      }
+    },
+    "Ajustes…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings…"
+          }
+        }
+      }
+    },
+    "Aprobar en Ajustes del Sistema…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve in System Settings…"
+          }
+        }
+      }
+    },
+    "Añadir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "Cada archivo conserva su formato y solo se comprime.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each file keeps its format and is only compressed."
+          }
+        }
+      }
+    },
+    "Calculando reducción…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating savings…"
+          }
+        }
+      }
+    },
+    "Calidad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quality"
+          }
+        }
+      }
+    },
+    "Cancelado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canceled"
+          }
+        }
+      }
+    },
+    "Clic derecho sobre imágenes > Acciones rápidas: Comprimir y Convertir a WebP, JPG o PNG. Usan la última calidad guardada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right-click images > Quick Actions: Compress and Convert to WebP, JPG or PNG. They use the last saved quality."
+          }
+        }
+      }
+    },
+    "Conservar original": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep original"
+          }
+        }
+      }
+    },
+    "Crea una copia nueva": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creates a new copy"
+          }
+        }
+      }
+    },
+    "El PDF no tiene páginas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The PDF has no pages"
+          }
+        }
+      }
+    },
+    "Elegir archivos…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose files…"
+          }
+        }
+      }
+    },
+    "Elegir carpeta…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose folder…"
+          }
+        }
+      }
+    },
+    "En cola": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queued"
+          }
+        }
+      }
+    },
+    "En otra carpeta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another folder"
+          }
+        }
+      }
+    },
+    "Es la calidad con la que empieza cada formato. El slider de la ventana y de la barra de menús la actualiza, y las Acciones rápidas usan el último valor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The starting quality for each format. The slider in the window and the menu bar updates it, and Quick Actions use the last value."
+          }
+        }
+      }
+    },
     "Estimación para %lld archivos sin procesar": {
       "localizations": {
         "es": {
@@ -112,38 +400,317 @@
               }
             }
           }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Estimate for %lld unprocessed file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Estimate for %lld unprocessed files"
+                }
+              }
+            }
+          }
         }
       }
     },
-    "Formato": {},
-    "Formato no admitido": {},
-    "Formato por defecto": {},
-    "General": {},
-    "GrosConvert": {},
-    "GrosConvert seguirá disponible en la barra de menús.": {},
-    "Guardado": {},
-    "Guardado sin pérdida: con menos colores perdía demasiada calidad": {},
-    "Guardar aquí": {},
-    "Guardar igualmente": {},
-    "Igual": {},
-    "Junto al original": {},
-    "La transparencia se rellenó con blanco": {},
-    "Los PDF pierden enlaces, anotaciones y formularios.": {},
-    "Los archivos que mantienen su formato se sustituyen por la versión comprimida.": {},
-    "Los originales se sustituyen y no se puede deshacer.": {},
-    "Los que cambian de formato se guardan aparte, junto al original.": {},
-    "Mantener formato": {},
-    "Mostrar en Finder": {},
-    "Mostrar original en Finder": {},
-    "No se pudo crear el %@": {},
-    "No se pudo guardar en la carpeta de destino": {},
-    "No se pudo leer el archivo": {},
-    "No se sobrescribe nada: al cambiar de formato se crea un archivo nuevo junto al original.": {},
-    "Ocultar el icono del Dock": {},
-    "PNG: 100 es sin pérdida. Por debajo se reduce la paleta de colores.": {},
-    "Pesa más que el original": {},
-    "Procesando": {},
-    "Procesar": {},
+    "Formato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "Formato no admitido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported format"
+          }
+        }
+      }
+    },
+    "Formato por defecto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default format"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "GrosConvert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GrosConvert"
+          }
+        }
+      }
+    },
+    "GrosConvert seguirá disponible en la barra de menús.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GrosConvert will still be available in the menu bar."
+          }
+        }
+      }
+    },
+    "Guardado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "Guardado sin pérdida: con menos colores perdía demasiada calidad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved losslessly: fewer colors would have lost too much quality"
+          }
+        }
+      }
+    },
+    "Guardar aquí": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Here"
+          }
+        }
+      }
+    },
+    "Guardar igualmente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save anyway"
+          }
+        }
+      }
+    },
+    "Igual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same"
+          }
+        }
+      }
+    },
+    "Junto al original": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next to original"
+          }
+        }
+      }
+    },
+    "La transparencia se rellenó con blanco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparency was filled with white"
+          }
+        }
+      }
+    },
+    "Los PDF pierden enlaces, anotaciones y formularios.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDFs lose links, annotations and forms."
+          }
+        }
+      }
+    },
+    "Los archivos que mantienen su formato se sustituyen por la versión comprimida.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files that keep their format are replaced by the compressed version."
+          }
+        }
+      }
+    },
+    "Los originales se sustituyen y no se puede deshacer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The originals are replaced. This can't be undone."
+          }
+        }
+      }
+    },
+    "Los que cambian de formato se guardan aparte, junto al original.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files that change format are saved separately, next to the original."
+          }
+        }
+      }
+    },
+    "Mantener formato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep format"
+          }
+        }
+      }
+    },
+    "Mostrar en Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in Finder"
+          }
+        }
+      }
+    },
+    "Mostrar original en Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show original in Finder"
+          }
+        }
+      }
+    },
+    "No se pudo crear el %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't create the %@"
+          }
+        }
+      }
+    },
+    "No se pudo guardar en la carpeta de destino": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save to the destination folder"
+          }
+        }
+      }
+    },
+    "No se pudo leer el archivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the file"
+          }
+        }
+      }
+    },
+    "No se sobrescribe nada: al cambiar de formato se crea un archivo nuevo junto al original.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is overwritten: changing format creates a new file next to the original."
+          }
+        }
+      }
+    },
+    "Ocultar el icono del Dock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the Dock icon"
+          }
+        }
+      }
+    },
+    "PNG: 100 es sin pérdida. Por debajo se reduce la paleta de colores.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PNG: 100 is lossless. Below that, the color palette is reduced."
+          }
+        }
+      }
+    },
+    "Pesa más que el original": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larger than the original"
+          }
+        }
+      }
+    },
+    "Procesando": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processing"
+          }
+        }
+      }
+    },
+    "Procesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Process"
+          }
+        }
+      }
+    },
     "Procesar %lld archivos": {
       "localizations": {
         "es": {
@@ -163,17 +730,107 @@
               }
             }
           }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Process %lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Process %lld files"
+                }
+              }
+            }
+          }
         }
       }
     },
-    "Quitar de la lista": {},
-    "Restablecer valores recomendados": {},
-    "Salir de GrosConvert": {},
-    "Se conservó el original": {},
-    "Sin ahorro de espacio": {},
-    "Sin estimación": {},
-    "Sin procesar": {},
-    "Sobrescribir": {},
+    "Quitar de la lista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from list"
+          }
+        }
+      }
+    },
+    "Restablecer valores recomendados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore recommended values"
+          }
+        }
+      }
+    },
+    "Salir de GrosConvert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit GrosConvert"
+          }
+        }
+      }
+    },
+    "Se conservó el original": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original kept"
+          }
+        }
+      }
+    },
+    "Sin ahorro de espacio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No space saved"
+          }
+        }
+      }
+    },
+    "Sin estimación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No estimate"
+          }
+        }
+      }
+    },
+    "Sin procesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not processed"
+          }
+        }
+      }
+    },
+    "Sobrescribir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overwrite"
+          }
+        }
+      }
+    },
     "Sobrescribir %lld archivos": {
       "localizations": {
         "es": {
@@ -193,27 +850,207 @@
               }
             }
           }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Overwrite %lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Overwrite %lld files"
+                }
+              }
+            }
+          }
         }
       }
     },
-    "Sobrescribir igualmente": {},
-    "Sobrescrito": {},
-    "Solo comprimir": {},
-    "Suelta archivos sobre el icono de la barra de menús para procesarlos al momento con estos ajustes. Se guarda una copia junto al original.": {},
-    "Suelta tus imágenes aquí": {},
-    "Sufijo": {},
-    "Sustituye el original": {},
-    "Vaciar lista": {},
-    "Varias imágenes se unen en un PDF, una página por imagen.": {},
-    "Ventana principal": {},
-    "Verás cuánto se reduce cada archivo antes de guardar nada. Se procesan cuando pulses el botón.": {},
-    "calculando…": {},
-    "foto.jpg se guarda como foto%@.webp. Si ya existe, se numera. El original solo se sobrescribe si lo activas en la ventana principal.": {},
-    "incluida en el PDF": {},
-    "sin estimación": {},
-    "· se sobrescribirá": {},
-    "¿Dónde se guarda el resultado?": {},
-    "≈ %@": {}
+    "Sobrescribir igualmente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overwrite anyway"
+          }
+        }
+      }
+    },
+    "Sobrescrito": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overwritten"
+          }
+        }
+      }
+    },
+    "Solo comprimir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress only"
+          }
+        }
+      }
+    },
+    "Suelta archivos sobre el icono de la barra de menús para procesarlos al momento con estos ajustes. Se guarda una copia junto al original.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop files on the menu bar icon to process them right away with these settings. A copy is saved next to the original."
+          }
+        }
+      }
+    },
+    "Suelta tus imágenes aquí": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop your images here"
+          }
+        }
+      }
+    },
+    "Sufijo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suffix"
+          }
+        }
+      }
+    },
+    "Sustituye el original": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces the original"
+          }
+        }
+      }
+    },
+    "Vaciar lista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear list"
+          }
+        }
+      }
+    },
+    "Varias imágenes se unen en un PDF, una página por imagen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several images are combined into one PDF, one page per image."
+          }
+        }
+      }
+    },
+    "Ventana principal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main window"
+          }
+        }
+      }
+    },
+    "Verás cuánto se reduce cada archivo antes de guardar nada. Se procesan cuando pulses el botón.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You'll see how much each file shrinks before anything is saved. They're processed when you press the button."
+          }
+        }
+      }
+    },
+    "calculando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "calculating…"
+          }
+        }
+      }
+    },
+    "foto.jpg se guarda como foto%@.webp. Si ya existe, se numera. El original solo se sobrescribe si lo activas en la ventana principal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo.jpg is saved as photo%@.webp. If it already exists, a number is added. The original is only overwritten if you choose that in the main window."
+          }
+        }
+      }
+    },
+    "incluida en el PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "included in the PDF"
+          }
+        }
+      }
+    },
+    "sin estimación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no estimate"
+          }
+        }
+      }
+    },
+    "· se sobrescribirá": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· will be overwritten"
+          }
+        }
+      }
+    },
+    "¿Dónde se guarda el resultado?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where should the result be saved?"
+          }
+        }
+      }
+    },
+    "≈ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@"
+          }
+        }
+      }
+    }
   },
   "version": "1.0"
 }
