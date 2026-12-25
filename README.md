@@ -1,6 +1,10 @@
 # GrosConvert
 
-Compresor y convertidor de imágenes nativo para macOS 13 o posterior. Convierte entre JPG, PNG, WebP, HEIC, AVIF y PDF, y reduce el peso con un único control de calidad. Se usa de tres formas: desde la ventana principal, desde las Acciones rápidas de Finder y desde la barra de menús.
+Español · [English](README.en.md)
+
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/cayetanogros/GrosConvert@main/docs/grosconvert-es.mp4"><img src="docs/img/video-es.jpg" width="820" alt="Ver el vídeo de GrosConvert, 50 segundos"></a><br><a href="https://cdn.jsdelivr.net/gh/cayetanogros/GrosConvert@main/docs/grosconvert-es.mp4">▶ Ver el vídeo (50 s)</a></p>
+
+Compresor y convertidor de imágenes nativo para macOS 13 o posterior. Convierte entre JPG, PNG, WebP, HEIC, AVIF y PDF, y reduce el peso con un único control de calidad. Se usa de tres formas: desde la ventana principal, desde las Acciones rápidas de Finder y desde la barra de menús. En español e inglés, según el idioma del Mac.
 
 **[Descargar GrosConvert para macOS](https://github.com/cayetanogros/GrosConvert/releases/latest/download/GrosConvert.dmg)** · macOS 13 o posterior, Mac con chip Apple (M1 o posterior)
 
@@ -41,7 +45,7 @@ Packages/GrosKit/           Motor de conversión (GrosCore). No depende de la in
 App/                        App SwiftUI/AppKit: ventana, barra de menús, ajustes, notificaciones
 QuickActions/               4 extensiones de Acción rápida (con sandbox)
 scripts/                    Compilación, icono, textos, firma, notarización y .dmg
-docs/                       FASES.md (cómo probar cada fase) y DISTRIBUCION.md
+docs/                       FASES.md (cómo probar cada fase), DISTRIBUCION.md y los vídeos del README
 ```
 
 ## Compilar y probar
